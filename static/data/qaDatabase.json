@@ -1,0 +1,410 @@
+[
+  {
+    "question": "What is sugarcane?",
+    "answer": "Sugarcane is a tropical crop grown mainly for sugar, jaggery, and ethanol production."
+  },
+  {
+    "question": "What is the best season for sugarcane cultivation?",
+    "answer": "Sugarcane is best cultivated during spring and autumn seasons."
+  },
+  {
+    "question": "Which soil is suitable for sugarcane cultivation?",
+    "answer": "Well-drained loamy soil rich in organic matter is ideal for sugarcane."
+  },
+  {
+    "question": "What climate is required for sugarcane?",
+    "answer": "Sugarcane requires a warm and humid climate with temperatures between 20°C and 35°C."
+  },
+  {
+    "question": "How much water does sugarcane need?",
+    "answer": "Sugarcane requires regular irrigation, especially during tillering and elongation stages."
+  },
+  {
+    "question": "How often should sugarcane be irrigated?",
+    "answer": "Irrigation should be given every 7 to 10 days depending on soil moisture and climate."
+  },
+  {
+    "question": "What fertilizers are used for sugarcane?",
+    "answer": "Nitrogen, phosphorus, and potassium are essential fertilizers for sugarcane growth."
+  },
+  {
+    "question": "When should fertilizers be applied to sugarcane?",
+    "answer": "Fertilizers should be applied during planting and early growth stages."
+  },
+  {
+    "question": "What are common diseases of sugarcane?",
+    "answer": "Common sugarcane diseases include Red Rot, Rust, Mosaic, and Yellow Leaf Disease."
+  },
+  {
+    "question": "What causes red rot disease in sugarcane?",
+    "answer": "Red rot disease is caused by fungal infection and spreads through infected seed material."
+  },
+  {
+    "question": "How to control sugarcane diseases?",
+    "answer": "Use disease-resistant varieties, treat seed sets, and maintain proper field sanitation."
+  },
+  {
+    "question": "What are the symptoms of nutrient deficiency in sugarcane?",
+    "answer": "Yellowing of leaves, stunted growth, and weak stalks indicate nutrient deficiency."
+  },
+  {
+    "question": "How long does sugarcane take to mature?",
+    "answer": "Sugarcane takes about 10 to 14 months to mature depending on the variety."
+  },
+  {
+    "question": "When should sugarcane be harvested?",
+    "answer": "Sugarcane should be harvested at full maturity when sugar content is highest."
+  },
+  {
+    "question": "How to increase sugarcane yield?",
+    "answer": "Balanced fertilization, proper irrigation, pest control, and timely harvesting increase yield."
+  },
+  {
+    "question": "What pests affect sugarcane?",
+    "answer": "Early shoot borer, top borer, and scale insects commonly affect sugarcane."
+  },
+  {
+    "question": "What is ratoon cropping in sugarcane?",
+    "answer": "Ratoon cropping is growing sugarcane from regrowth after harvesting the main crop."
+  },
+  {
+    "question": "What spacing is recommended for sugarcane planting?",
+    "answer": "Row spacing of 90 to 120 cm is recommended for healthy growth."
+  },
+  {
+    "question": "How should land be prepared for sugarcane cultivation?",
+    "answer": "Land should be deeply ploughed, leveled, and enriched with organic manure."
+  },
+  {
+    "question": "What is the average yield of sugarcane?",
+    "answer": "The average yield of sugarcane ranges from 60 to 100 tons per hectare."
+  },
+  {
+    "question": "What is wheat?",
+    "answer": "Wheat is a cereal grain crop rich in carbohydrates and protein, used for bread and flour production."
+  },
+  {
+    "question": "What is the best season to grow wheat?",
+    "answer": "Wheat is best grown in winter season, planted in October-November and harvested in March-April."
+  },
+  {
+    "question": "What soil type is best for wheat cultivation?",
+    "answer": "Well-drained loamy to clay loam soil with pH 6.0-7.5 is ideal for wheat."
+  },
+  {
+    "question": "How much rainfall does wheat need?",
+    "answer": "Wheat requires 50-90 cm of rainfall annually for optimal growth."
+  },
+  {
+    "question": "What fertilizers are needed for wheat?",
+    "answer": "Wheat needs nitrogen at 100-120 kg/ha, phosphorus at 60-80 kg/ha, and potassium at 40-50 kg/ha."
+  },
+  {
+    "question": "How long does wheat take to mature?",
+    "answer": "Wheat takes 120-150 days to mature depending on variety and climate."
+  },
+  {
+    "question": "What are wheat diseases?",
+    "answer": "Common wheat diseases include Rust, Powdery Mildew, Loose Smut, and Septoria Leaf Blotch."
+  },
+  {
+    "question": "What pests affect wheat?",
+    "answer": "Armyworm, Sawfly, Termites, and Thrips are common wheat pests."
+  },
+  {
+    "question": "What is the average wheat yield per hectare?",
+    "answer": "Average wheat yield ranges from 40-60 tons per hectare under good management."
+  },
+  {
+    "question": "How to prevent wheat diseases?",
+    "answer": "Use disease-resistant varieties, treat seeds with fungicides, and maintain crop rotation."
+  },
+  {
+    "question": "What is rice?",
+    "answer": "Rice is a staple cereal crop grown in tropical and subtropical regions, main food for billions globally."
+  },
+  {
+    "question": "What is the best season for rice cultivation?",
+    "answer": "Rice is best grown during monsoon season (June-September) with sufficient water availability."
+  },
+  {
+    "question": "What soil is suitable for rice?",
+    "answer": "Heavy clay and loamy soil with good water retention is ideal for rice cultivation."
+  },
+  {
+    "question": "How much water does rice need?",
+    "answer": "Rice requires 100-200 cm of water during its growth period."
+  },
+  {
+    "question": "What temperature is required for rice?",
+    "answer": "Rice thrives at temperatures between 20°C and 35°C during growing season."
+  },
+  {
+    "question": "How often should rice be irrigated?",
+    "answer": "Rice paddies should maintain water level of 5-10 cm throughout growing season."
+  },
+  {
+    "question": "What fertilizers are used for rice?",
+    "answer": "Nitrogen (100-150 kg/ha), Phosphorus (60-90 kg/ha), and Potassium (40-60 kg/ha) are essential."
+  },
+  {
+    "question": "How long does rice take to mature?",
+    "answer": "Rice takes 90-150 days to mature depending on variety."
+  },
+  {
+    "question": "What are rice diseases?",
+    "answer": "Common rice diseases include Blast, Brown Spot, Leaf Scald, and Sheath Blight."
+  },
+  {
+    "question": "What pests affect rice?",
+    "answer": "Rice Stem Borer, Leaf Folder, Case Worm, and Plant Hoppers are major rice pests."
+  },
+  {
+    "question": "What is the average rice yield?",
+    "answer": "Average rice yield ranges from 40-60 tons per hectare with good management."
+  },
+  {
+    "question": "How to control rice blast disease?",
+    "answer": "Use resistant varieties, maintain proper spacing, avoid excess nitrogen, and spray fungicides."
+  },
+  {
+    "question": "What is maize?",
+    "answer": "Maize is a cereal grain crop used for food, animal feed, and industrial products."
+  },
+  {
+    "question": "What is the best season for maize cultivation?",
+    "answer": "Maize is best grown in monsoon season (June-July) or summer season (February-March)."
+  },
+  {
+    "question": "What soil type is best for maize?",
+    "answer": "Well-drained fertile loamy soil with good organic matter is ideal for maize."
+  },
+  {
+    "question": "What temperature does maize need?",
+    "answer": "Maize requires temperatures between 21°C and 27°C for optimal growth."
+  },
+  {
+    "question": "How much water does maize need?",
+    "answer": "Maize requires 50-100 cm of water during its growing period."
+  },
+  {
+    "question": "What fertilizers are used for maize?",
+    "answer": "Nitrogen (120-150 kg/ha), Phosphorus (60-80 kg/ha), and Potassium (40-50 kg/ha)."
+  },
+  {
+    "question": "How long does maize take to mature?",
+    "answer": "Maize takes 90-120 days to mature depending on variety and conditions."
+  },
+  {
+    "question": "What are maize diseases?",
+    "answer": "Common maize diseases include Blight, Rust, Downy Mildew, and Corn Smut."
+  },
+  {
+    "question": "What pests affect maize?",
+    "answer": "Stem Borer, Armyworm, Shoot Fly, and Cutworm are major maize pests."
+  },
+  {
+    "question": "What is the average maize yield?",
+    "answer": "Average maize yield ranges from 30-50 tons per hectare."
+  },
+  {
+    "question": "What is cotton?",
+    "answer": "Cotton is a fiber crop that produces cotton lint used for textiles and clothing."
+  },
+  {
+    "question": "What is the best season for cotton?",
+    "answer": "Cotton is best grown from May to June for winter harvesting (November-December)."
+  },
+  {
+    "question": "What soil is suitable for cotton?",
+    "answer": "Well-drained sandy loam to clay loam soil is ideal for cotton cultivation."
+  },
+  {
+    "question": "What temperature does cotton need?",
+    "answer": "Cotton requires temperatures between 21°C and 30°C for growth."
+  },
+  {
+    "question": "How much water does cotton need?",
+    "answer": "Cotton requires 60-100 cm of water during its growing period."
+  },
+  {
+    "question": "What fertilizers are needed for cotton?",
+    "answer": "Nitrogen (100-120 kg/ha), Phosphorus (60-80 kg/ha), and Potassium (40-60 kg/ha)."
+  },
+  {
+    "question": "How long does cotton take to mature?",
+    "answer": "Cotton takes 150-180 days to mature and produce bolls."
+  },
+  {
+    "question": "What are cotton diseases?",
+    "answer": "Common cotton diseases include Leaf Curl, Leaf Spot, Wilt, and Root Rot."
+  },
+  {
+    "question": "What pests affect cotton?",
+    "answer": "Bollworm, Leafworm, Jassid, and Mites are major cotton pests."
+  },
+  {
+    "question": "What is the average cotton yield?",
+    "answer": "Average cotton yield ranges from 15-25 quintals per hectare."
+  },
+  {
+    "question": "What is groundnut?",
+    "answer": "Groundnut is a legume crop that produces oil-rich nuts used for oil extraction and food."
+  },
+  {
+    "question": "What is the best season for groundnut?",
+    "answer": "Groundnut is best grown in summer (March-April) or monsoon season."
+  },
+  {
+    "question": "What soil is suitable for groundnut?",
+    "answer": "Well-drained sandy loam to loamy soil is ideal for groundnut cultivation."
+  },
+  {
+    "question": "What temperature does groundnut need?",
+    "answer": "Groundnut requires temperatures between 24°C and 30°C for optimal growth."
+  },
+  {
+    "question": "How much water does groundnut need?",
+    "answer": "Groundnut requires 40-60 cm of water during growing season."
+  },
+  {
+    "question": "What fertilizers are used for groundnut?",
+    "answer": "Nitrogen (20-25 kg/ha), Phosphorus (40-50 kg/ha), and Potassium (20-25 kg/ha)."
+  },
+  {
+    "question": "How long does groundnut take to mature?",
+    "answer": "Groundnut takes 100-130 days to mature."
+  },
+  {
+    "question": "What are groundnut diseases?",
+    "answer": "Common groundnut diseases include Leaf Spot, Rust, Bud Necrosis, and Stem Rot."
+  },
+  {
+    "question": "What pests affect groundnut?",
+    "answer": "Leaf Miner, Thrips, Termites, and Mites affect groundnut crops."
+  },
+  {
+    "question": "What is the average groundnut yield?",
+    "answer": "Average groundnut yield ranges from 20-30 quintals per hectare."
+  },
+  {
+    "question": "What is soybean?",
+    "answer": "Soybean is a legume crop rich in protein, used for oil extraction and livestock feed."
+  },
+  {
+    "question": "What is the best season for soybean?",
+    "answer": "Soybean is best grown from May to July during monsoon season."
+  },
+  {
+    "question": "What soil type is best for soybean?",
+    "answer": "Well-drained fertile soil with pH 6.0-7.5 is ideal for soybean."
+  },
+  {
+    "question": "What temperature does soybean need?",
+    "answer": "Soybean requires temperatures between 20°C and 30°C for growth."
+  },
+  {
+    "question": "How much water does soybean need?",
+    "answer": "Soybean requires 60-80 cm of water during its growing period."
+  },
+  {
+    "question": "What fertilizers are used for soybean?",
+    "answer": "Nitrogen (20-25 kg/ha), Phosphorus (60-80 kg/ha), and Potassium (20-30 kg/ha)."
+  },
+  {
+    "question": "How long does soybean take to mature?",
+    "answer": "Soybean takes 80-100 days to mature."
+  },
+  {
+    "question": "What are soybean diseases?",
+    "answer": "Common soybean diseases include Leaf Spot, Blight, Pod Blight, and Wilt."
+  },
+  {
+    "question": "What pests affect soybean?",
+    "answer": "Stem Fly, Leaf Folder, Defoliators, and Caterpillars affect soybean."
+  },
+  {
+    "question": "What is the average soybean yield?",
+    "answer": "Average soybean yield ranges from 15-20 quintals per hectare."
+  },
+  {
+    "question": "What is general soil management?",
+    "answer": "Good soil management includes proper pH, adequate organic matter, balanced nutrients, and proper drainage."
+  },
+  {
+    "question": "What is crop rotation?",
+    "answer": "Crop rotation is planting different crops in sequence to maintain soil fertility and reduce pests."
+  },
+  {
+    "question": "What is composting?",
+    "answer": "Composting is decomposing organic matter to create nutrient-rich fertilizer for crops."
+  },
+  {
+    "question": "What is organic farming?",
+    "answer": "Organic farming uses natural methods without synthetic chemicals for sustainable agriculture."
+  },
+  {
+    "question": "What is irrigation?",
+    "answer": "Irrigation is supplying water to crops through artificial means when rainfall is insufficient."
+  },
+  {
+    "question": "What is the importance of NPK fertilizer?",
+    "answer": "NPK (Nitrogen, Phosphorus, Potassium) are essential macronutrients for plant growth and development."
+  },
+  {
+    "question": "What is pest management?",
+    "answer": "Pest management includes cultural, biological, and chemical methods to control harmful insects."
+  },
+  {
+    "question": "What is disease management in crops?",
+    "answer": "Disease management includes using resistant varieties, proper spacing, sanitation, and fungicides."
+  },
+  {
+    "question": "What is the best time for harvesting crops?",
+    "answer": "Crops should be harvested at full maturity when yield and quality are at maximum."
+  },
+  {
+    "question": "What is soil pH?",
+    "answer": "Soil pH measures acidity or alkalinity (1-14 scale) affecting nutrient availability to plants."
+  },
+  {
+    "question": "What are micronutrients?",
+    "answer": "Micronutrients (Iron, Zinc, Copper, Boron, Manganese) are required in small quantities for plant growth."
+  },
+  {
+    "question": "What is the importance of mulching?",
+    "answer": "Mulching conserves soil moisture, reduces weeds, maintains temperature, and improves soil structure."
+  },
+  {
+    "question": "What is sustainable agriculture?",
+    "answer": "Sustainable agriculture uses practices that maintain soil health, reduce environmental impact, and ensure long-term productivity."
+  },
+  {
+    "question": "What is drip irrigation?",
+    "answer": "Drip irrigation delivers water directly to plant roots, saving water and improving crop efficiency."
+  },
+  {
+    "question": "What is precision farming?",
+    "answer": "Precision farming uses technology and data to optimize inputs for better yields and sustainability."
+  },
+  {
+    "question": "What are the benefits of crop diversification?",
+    "answer": "Diversification reduces pest pressure, improves soil health, increases income, and enhances food security."
+  },
+  {
+    "question": "What is integrated pest management (IPM)?",
+    "answer": "IPM combines cultural, biological, and chemical methods to manage pests sustainably."
+  },
+  {
+    "question": "What is the role of farmer cooperatives?",
+    "answer": "Cooperatives help farmers access inputs, markets, technology, and credit at better prices."
+  },
+  {
+    "question": "What is conservation agriculture?",
+    "answer": "Conservation agriculture minimizes soil disturbance, maintains crop cover, and rotates crops for sustainability."
+  },
+  {
+    "question":"Hi",
+    "answer":"How can I assist you with your farming queries today?"
+  }
+]

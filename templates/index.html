@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriMind - AI Farmer Assistant</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./static/css/styles.css">
+
+</head>
+
+<body>
+
+<div class="particles-bg"></div>
+
+<!-- HEADER - ALWAYS VISIBLE -->
+<div class="header-section">
+    <h1>🌾 AgriMind</h1>
+    <p>Comprehensive Farming AI Assistant</p>
+</div>
+
+
+<div class="main-container">
+   
+    <div class="left-section">
+     
+        <div class="interactive-card" id="textCard">
+            <div>
+                <div class="card-icon">💬</div>
+                <div class="card-title">Text Query</div>
+                <div class="card-description">Ask about any crop or farming topic</div>
+            </div>
+            <div>
+                <input type="text" id="question" class="card-input" placeholder="Search crops, diseases, fertilizers..." onkeypress="handleEnter(event)" oninput="showRelevantSuggestions()">
+                <button class="card-button" onclick="askQuestion()">Ask AI</button>
+            </div>
+        </div>
+
+        <!-- Suggestions Section -->
+        <div class="suggestions-section" id="suggestionsSection" style="display: none;">
+            <div class="suggestions-title">
+                💡 Suggested Questions
+            </div>
+            <div class="suggestions-grid" id="suggestionsGrid">
+            </div>
+        </div>
+
+  
+        <div class="interactive-card" id="voiceCard">
+            <div>
+                <div class="card-icon">🎙️</div>
+                <div class="card-title">Voice Query</div>
+                <div class="card-description">Speak to get instant farming advice</div>
+            </div>
+            <div>
+                <div id="voiceStatus" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 12px;">Ready to listen...</div>
+                <button class="card-button" onclick="startVoice()" id="voiceBtn">🔴 Start Recording</button>
+            </div>
+        </div>
+
+     
+        <div class="interactive-card" id="imageCard">
+            <div>
+                <div class="card-icon">📸</div>
+                <div class="card-title">Crop Analysis</div>
+                <div class="card-description">Upload crop images for AI analysis</div>
+            </div>
+            <div>
+                <div class="file-input-wrapper">
+                    <label for="image" class="file-input-label" id="fileLabel">
+                        <div>📁 Click or drag image here</div>
+                    </label>
+                    <input type="file" id="image" accept="image/*" onchange="previewImage()">
+                </div>
+                <img id="preview" alt="Crop image preview">
+                <button class="card-button" onclick="uploadImage()">Analyze Crop</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-section">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('results')">Results</button>
+            <button class="tab-btn" onclick="switchTab('history')">History</button>
+            <button class="tab-btn" onclick="switchTab('crops')">Crops Guide</button>
+        </div>
+
+        <div class="output-container">
+            <div class="output-header">📊 AI Response</div>
+            <div id="output" class="output-empty">
+                Ask about crops like Sugarcane, Wheat, Rice, Maize, Cotton, Groundnut, or Soybean. Get information on cultivation, diseases, pests, and farming practices...
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="queryCount">0</div>
+                <div class="stat-label">Queries</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="analysisCount">0</div>
+                <div class="stat-label">Analyses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalQuestions">0</div>
+                <div class="stat-label">Total Q&A</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================================================
+    // GLOBAL VARIABLES
+    // ==================================================
+    let qaDatabase = [];
+    let queryCount = 0;
+    let analysisCount = 0;
+    let queryHistory = [];
+
+    // ==================================================
+    // LOAD QA DATABASE FROM EXTERNAL JSON FILE
+    // ==================================================
+    function loadQADatabase() {
+        fetch('./static/data/qaDatabase.json')
+            .then(response => response.json())
+            .then(data => {
+                qaDatabase = data;
+                console.log('✅ Database loaded:', qaDatabase.length, 'questions');
+                updateStats();
+            })
+            .catch(error => console.error('Error loading database:', error));
+    }
+
+    // ==================================================
+    // LOAD HISTORY FROM LOCALSTORAGE
+    // ==================================================
+    function loadHistoryFromStorage() {
+        try {
+            const savedHistory = localStorage.getItem('agriMindHistory');
+            if (savedHistory) {
+                queryHistory = JSON.parse(savedHistory);
+                console.log('✅ History loaded:', queryHistory.length, 'items');
+            }
+        } catch (e) {
+            console.log('Could not load history from localStorage');
+        }
+    }
+
+    // ==================================================
+    // INITIALIZE PARTICLES
+    // ==================================================
+    function createParticles() {
+        const container = document.querySelector('.particles-bg');
+        for (let i = 0; i < 5; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 300 + 100 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animation = `float ${Math.random() * 15 + 10}s infinite ease-in-out`;
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(particle);
+        }
+    }
+
+    // ==================================================
+    // SHOW RELEVANT SUGGESTIONS
+    // ==================================================
+    function showRelevantSuggestions() {
+        const input = document.getElementById("question").value.trim().toLowerCase();
+        const suggestionsSection = document.getElementById("suggestionsSection");
+        const suggestionsGrid = document.getElementById("suggestionsGrid");
+
+        if (input.length === 0) {
+            suggestionsSection.style.display = "none";
+            return;
+        }
+
+        const relevant = qaDatabase.filter(qa => 
+            qa.question.toLowerCase().includes(input) || 
+            qa.answer.toLowerCase().includes(input)
+        ).slice(0, 8);
+
+        if (relevant.length > 0) {
+            suggestionsSection.style.display = "block";
+            suggestionsGrid.innerHTML = relevant.map(qa => `
+                <button class="suggestion-btn" onclick="useSuggestion('${qa.question.replace(/'/g, "\\'")}')">
+                    ${qa.question}
+                </button>
+            `).join('');
+        } else {
+            suggestionsSection.style.display = "none";
+        }
+    }
+
+    // ==================================================
+    // USE SUGGESTION
+    // ==================================================
+    function useSuggestion(question) {
+        document.getElementById("question").value = question;
+        document.getElementById("suggestionsSection").style.display = "none";
+        setTimeout(() => askQuestion(), 100);
+    }
+
+    // ==================================================
+    // ASK QUESTION - MAIN FUNCTION
+    // ==================================================
+    async function askQuestion() {
+        const question = document.getElementById("question").value.trim();
+        if (!question) {
+            showMessage("Please enter a question", false);
+            return;
+        }
+
+        showMessage('<span class="loading-spinner"></span>Processing your question<span class="animated-dots"><span>.</span><span>.</span><span>.</span></span>', true);
+
+        try {
+            const qaMatch = qaDatabase.find(qa => 
+                qa.question.toLowerCase() === question.toLowerCase()
+            );
+
+            let answer = qaMatch ? qaMatch.answer : null;
+
+            if (!answer) {
+                const response = await fetch("/ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ question })
+                });
+
+                const data = await response.json();
+                answer = data.answer || "No response received";
+            }
+            
+            showMessage(answer, false);
+            queryCount++;
+            updateStats();
+            addToHistory("Question", question, answer);
+            
+            document.getElementById("question").value = "";
+            document.getElementById("suggestionsSection").style.display = "none";
+        } catch (error) {
+            showMessage("❌ Error: " + error.message, false);
+        }
+    }
+
+    // ==================================================
+    // VOICE RECOGNITION
+    // ==================================================
+    let isRecording = false;
+
+    function startVoice() {
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = "en-US";
+        const voiceBtn = document.getElementById("voiceBtn");
+        const voiceStatus = document.getElementById("voiceStatus");
+
+        isRecording = true;
+        voiceBtn.textContent = "⏹️ Stop Recording";
+        voiceStatus.textContent = "🎯 Listening...";
+        voiceStatus.style.color = "var(--success)";
+
+        showMessage('<span class="loading-spinner"></span>Processing speech<span class="animated-dots"><span>.</span><span>.</span><span>.</span></span>', true);
+
+        recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById("question").value = transcript;
+            voiceStatus.textContent = 'Understood: "' + transcript + '"';
+            isRecording = false;
+            voiceBtn.textContent = "🎙️ Start Recording";
+            askQuestion();
+        };
+
+        recognition.onerror = function(event) {
+            showMessage("❌ Speech recognition error: " + event.error, false);
+            voiceStatus.textContent = "Error listening...";
+            isRecording = false;
+            voiceBtn.textContent = "🎙️ Start Recording";
+        };
+
+        recognition.start();
+    }
+
+    // ==================================================
+    // IMAGE PREVIEW
+    // ==================================================
+    function previewImage() {
+        const fileInput = document.getElementById("image");
+        const preview = document.getElementById("preview");
+
+        if (fileInput.files && fileInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = "block";
+                document.getElementById("fileLabel").textContent = "✅ Image selected";
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        }
+    }
+
+    // ==================================================
+    // DRAG AND DROP HANDLING
+    // ==================================================
+    const fileLabel = document.getElementById("fileLabel");
+    const fileInput = document.getElementById("image");
+
+    fileLabel.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        fileLabel.style.borderColor = "var(--accent)";
+        fileLabel.style.background = "rgba(244, 164, 96, 0.2)";
+    });
+
+    fileLabel.addEventListener("dragleave", () => {
+        fileLabel.style.borderColor = "var(--border)";
+        fileLabel.style.background = "rgba(0, 0, 0, 0.4)";
+    });
+
+    fileLabel.addEventListener("drop", (e) => {
+        e.preventDefault();
+        fileLabel.style.borderColor = "var(--border)";
+        fileLabel.style.background = "rgba(0, 0, 0, 0.4)";
+        fileInput.files = e.dataTransfer.files;
+        previewImage();
+    });
+
+    // ==================================================
+    // UPLOAD IMAGE
+    // ==================================================
+    async function uploadImage() {
+        const fileInput = document.getElementById("image");
+        if (!fileInput.files || !fileInput.files[0]) {
+            showMessage("❌ Please select an image", false);
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("image", fileInput.files[0]);
+
+        showMessage('<span class="loading-spinner"></span>Analyzing your crop<span class="animated-dots"><span>.</span><span>.</span><span>.</span></span>', true);
+
+        try {
+            const response = await fetch("/upload", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+            const result = data.result || data.answer || "Analysis complete";
+            
+            showMessage(`<strong>🌱 Crop Analysis Result:</strong><br><br>${result}`, false);
+            analysisCount++;
+            updateStats();
+            addToHistory("Image Analysis", fileInput.files[0].name, result);
+            
+            fileInput.value = "";
+            document.getElementById("preview").style.display = "none";
+            document.getElementById("fileLabel").textContent = "📁 Click or drag image here";
+        } catch (error) {
+            showMessage("❌ Error: " + error.message, false);
+        }
+    }
+
+    // ==================================================
+    // SHOW MESSAGE
+    // ==================================================
+    function showMessage(message, isLoading = false) {
+        const output = document.getElementById("output");
+        output.innerHTML = message;
+        output.classList.toggle("output-empty", !message);
+        
+        if (!isLoading) {
+            output.classList.add("success-animation");
+            setTimeout(() => output.classList.remove("success-animation"), 600);
+        }
+    }
+
+    // ==================================================
+    // UPDATE STATS
+    // ==================================================
+    function updateStats() {
+        document.getElementById("queryCount").textContent = queryCount;
+        document.getElementById("analysisCount").textContent = analysisCount;
+        document.getElementById("totalQuestions").textContent = qaDatabase.length;
+    }
+
+    // ==================================================
+    // ADD TO HISTORY WITH PERSISTENT STORAGE
+    // ==================================================
+    function addToHistory(type, input, result) {
+        const timestamp = new Date().toLocaleString();
+        const historyItem = {
+            type: type,
+            input: input,
+            result: result,
+            time: timestamp
+        };
+        
+        queryHistory.unshift(historyItem);
+        
+        // Save to localStorage
+        try {
+            localStorage.setItem('agriMindHistory', JSON.stringify(queryHistory));
+            console.log('✅ History saved to localStorage');
+        } catch (e) {
+            console.log('Could not save to localStorage:', e);
+        }
+    }
+
+    // ==================================================
+    // DISPLAY ALL INDIVIDUAL QUESTIONS
+    // ==================================================
+    function displayAllQuestions(filter = '') {
+        if (qaDatabase.length === 0) {
+            showMessage("Loading questions from database...", false);
+            return;
+        }
+
+        let filteredQuestions = qaDatabase;
+        
+        if (filter.trim() !== '') {
+            filteredQuestions = qaDatabase.filter(qa =>
+                qa.question.toLowerCase().includes(filter.toLowerCase()) ||
+                qa.answer.toLowerCase().includes(filter.toLowerCase())
+            );
+        }
+
+        let htmlContent = `
+            <div class="filter-section">
+                <input type="text" id="questionFilter" class="filter-input" placeholder="Search questions..." oninput="filterAndDisplayQuestions(this.value)">
+                <div class="question-count">Found <strong>${filteredQuestions.length}</strong> questions</div>
+            </div>
+        `;
+
+        if (filteredQuestions.length === 0) {
+            htmlContent += '<div style="text-align: center; padding: 20px; color: var(--text-secondary);">No questions found matching your search</div>';
+        } else {
+            filteredQuestions.forEach((qa, index) => {
+                htmlContent += `
+                    <div class="question-item" onclick="loadQuestionDetail('${qa.question.replace(/'/g, "\\'")}')">
+                        <div class="question-category">📌 Q${index + 1}</div>
+                        <div class="question-text">${qa.question}</div>
+                        <div class="answer-text" style="display: none;" id="answer-${index}">${qa.answer}</div>
+                    </div>
+                `;
+            });
+        }
+
+        showMessage(htmlContent, false);
+    }
+
+    // ==================================================
+    // FILTER AND DISPLAY QUESTIONS
+    // ==================================================
+    function filterAndDisplayQuestions(filterText) {
+        displayAllQuestions(filterText);
+    }
+
+    // ==================================================
+    // LOAD INDIVIDUAL QUESTION DETAIL
+    // ==================================================
+    function loadQuestionDetail(question) {
+        const qa = qaDatabase.find(item => item.question === question);
+        if (qa) {
+            showMessage(`
+                <div style="margin-bottom: 20px;">
+                    <div style="color: var(--accent); font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;">❓ Question:</div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; border-left: 4px solid var(--accent); margin-bottom: 16px;">
+                        ${qa.question}
+                    </div>
+                    
+                    <div style="color: var(--success); font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;">✓ Answer:</div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; border-left: 4px solid var(--success); line-height: 1.8;">
+                        ${qa.answer}
+                    </div>
+                    
+                    <button class="card-button" onclick="switchTab('questions')" style="margin-top: 20px; padding: 10px;">
+                        ← Back to All Questions
+                    </button>
+                </div>
+            `, false);
+        }
+    }
+
+    // ==================================================
+    // CLEAR HISTORY
+    // ==================================================
+    function clearHistory() {
+        if (confirm('Are you sure you want to clear all history?')) {
+            queryHistory = [];
+            try {
+                localStorage.removeItem('agriMindHistory');
+                console.log('✅ History cleared');
+                switchTab('history');
+            } catch (e) {
+                console.log('Could not clear history');
+            }
+        }
+    }
+
+    // ==================================================
+    // SWITCH TAB
+    // ==================================================
+    function switchTab(tab) {
+        const output = document.getElementById("output");
+        document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+        event.target.classList.add("active");
+
+        if (tab === "results") {
+            showMessage("Ask about crops like Sugarcane, Wheat, Rice, Maize, Cotton, Groundnut, or Soybean. Get information on cultivation, diseases, pests, and farming practices...", false);
+        } else if (tab === "questions") {
+            displayAllQuestions();
+        } else if (tab === "history") {
+            if (queryHistory.length === 0) {
+                showMessage("No history yet. Start by asking a question!", false);
+            } else {
+                let historyHTML = "<strong>📜 Query History (" + queryHistory.length + " items)</strong><br><br>";
+                queryHistory.forEach((item) => {
+                    historyHTML += `
+                        <div class="question-item">
+                            <div class="question-category">🔹 ${item.type}</div>
+                            <div class="question-text">❓ ${item.input}</div>
+                            <div class="answer-text">✓ ${item.result.substring(0, 150)}${item.result.length > 150 ? '...' : ''}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px;">📅 ${item.time}</div>
+                        </div>
+                    `;
+                });
+                historyHTML += '<button class="card-button" onclick="clearHistory()" style="width: 100%; margin-top: 12px;">🗑️ Clear History</button>';
+                showMessage(historyHTML, false);
+            }
+        } else if (tab === "crops") {
+            showMessage(`
+                <strong>🌾 Crops Covered</strong><br><br>
+                <span class="crop-badge">🌾 Sugarcane</span>
+                <span class="crop-badge">🌾 Wheat</span>
+                <span class="crop-badge">🌾 Rice</span><br>
+                <span class="crop-badge">🌽 Maize</span>
+                <span class="crop-badge">🤍 Cotton</span>
+                <span class="crop-badge">🥜 Groundnut</span><br>
+                <span class="crop-badge">🫘 Soybean</span><br><br>
+                <strong>Topics Available:</strong><br>
+                • Cultivation practices & seasons<br>
+                • Soil requirements & preparation<br>
+                • Water management & irrigation<br>
+                • Fertilizers & nutrient management<br>
+                • Disease identification & control<br>
+                • Pest management strategies<br>
+                • Yield optimization<br>
+                • Sustainable & organic farming
+            `, false);
+        }
+    }
+
+    // ==================================================
+    // HANDLE ENTER KEY
+    // ==================================================
+    function handleEnter(event) {
+        if (event.key === "Enter") {
+            askQuestion();
+        }
+    }
+
+    // ==================================================
+    // INITIALIZATION ON PAGE LOAD
+    // ==================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        createParticles();
+        updateStats();
+        loadQADatabase();
+        loadHistoryFromStorage();
+    });
+</script>
+
+</body>
+</html>

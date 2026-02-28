@@ -1,0 +1,10 @@
+flask
+speechrecognition
+pyttsx3
+pyaudio
+transformers
+torch
+tensorflow
+opencv-python
+pillow
+numpy
